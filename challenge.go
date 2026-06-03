@@ -1,4 +1,4 @@
-package seaharb
+package pinopass
 
 import (
 	"crypto/rand"
@@ -22,7 +22,7 @@ var randReader io.Reader = rand.Reader
 func NewChallenge() ([]byte, error) {
 	b := make([]byte, ChallengeLength)
 	if _, err := io.ReadFull(randReader, b); err != nil {
-		return nil, fmt.Errorf("seaharb: read random: %w", err)
+		return nil, fmt.Errorf("pinopass: read random: %w", err)
 	}
 	return b, nil
 }

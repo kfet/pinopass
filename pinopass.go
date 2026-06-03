@@ -1,4 +1,4 @@
-// Package seaharb is a deliberately narrow, stdlib-only WebAuthn / FIDO2
+// Package pinopass is a deliberately narrow, stdlib-only WebAuthn / FIDO2
 // verifier for single-relying-party, single-user web applications.
 //
 // Scope, by design:
@@ -8,7 +8,7 @@
 //     (Touch ID, Windows Hello, Android, YubiKey), so restricting to it
 //     keeps the verifier to crypto/ecdsa + crypto/sha256 with no
 //     third-party dependencies.
-//   - Attestation: "none" only. sea-harb does not verify attestation
+//   - Attestation: "none" only. pinopass does not verify attestation
 //     statements or certificate chains — appropriate for self-hosted,
 //     non-enterprise deployments where authenticator provenance is not
 //     a requirement.
@@ -22,15 +22,15 @@
 //
 // Typical flow:
 //
-//	rp := seaharb.RelyingParty{ID: "rss.example.com", Origin: "https://rss.example.com"}
+//	rp := pinopass.RelyingParty{ID: "rss.example.com", Origin: "https://rss.example.com"}
 //
 //	// Registration
-//	ch, _ := seaharb.NewChallenge()      // stash ch in the session
+//	ch, _ := pinopass.NewChallenge()      // stash ch in the session
 //	cred, err := rp.VerifyRegistration(ch, clientDataJSON, attestationObject)
 //	// persist cred.ID, cred.PublicKey, cred.SignCount
 //
 //	// Login
-//	ch, _ := seaharb.NewChallenge()      // stash ch in the session
+//	ch, _ := pinopass.NewChallenge()      // stash ch in the session
 //	newCount, err := rp.VerifyAssertion(ch, cred, clientDataJSON, authenticatorData, signature)
 //	// on success, persist newCount back onto the stored credential
 //
@@ -44,7 +44,7 @@
 //
 // Every Verify* method enforces User-Present and User-Verified flags,
 // the RP-ID hash, the ceremony type, the origin, and the challenge.
-package seaharb
+package pinopass
 
 import (
 	"bytes"
@@ -85,7 +85,7 @@ type Credential struct {
 // but fails a security check (flags, RP-ID hash, sign-counter regression,
 // or signature). Parse/format failures wrap the more specific sentinels
 // (errCBOR, errAuthData, errAttestation, errClientData, errUnsupportedKey).
-var ErrVerification = errors.New("seaharb: verification failed")
+var ErrVerification = errors.New("pinopass: verification failed")
 
 // VerifyRegistration validates a navigator.credentials.create() response
 // ("webauthn.create" ceremony) against the challenge that was issued for

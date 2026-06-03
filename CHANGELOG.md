@@ -29,5 +29,5 @@ single-relying-party, single-user web apps.
 - Enforces ceremony type, origin, RP-ID hash, User-Present and
   User-Verified flags, challenge match, and sign-counter monotonicity.
 
-[Unreleased]: https://github.com/kfet/sea-harb/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/kfet/sea-harb/releases/tag/v0.1.0
+[Unreleased]: https://github.com/kfet/pinopass/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/kfet/pinopass/releases/tag/v0.1.0

@@ -1,4 +1,4 @@
-package seaharb
+package pinopass
 
 import (
 	"crypto/ecdh"
@@ -7,7 +7,7 @@ import (
 )
 
 // COSE_Key label/value constants (RFC 8152 / RFC 9053) for the only
-// algorithm sea-harb supports: ES256 over NIST P-256.
+// algorithm pinopass supports: ES256 over NIST P-256.
 const (
 	coseKeyKty   = 1  // key type label
 	coseKeyAlg   = 3  // algorithm label
@@ -22,7 +22,7 @@ const (
 
 // errUnsupportedKey is returned for any credential public key that is not
 // an ES256 / P-256 EC2 key, or whose point is not on the curve.
-var errUnsupportedKey = errors.New("seaharb: unsupported credential public key (only ES256/P-256 is accepted)")
+var errUnsupportedKey = errors.New("pinopass: unsupported credential public key (only ES256/P-256 is accepted)")
 
 // parseCOSEKey decodes a COSE_Key CBOR map at the start of data, enforces
 // ES256/P-256, validates the point lies on the curve, and returns the key

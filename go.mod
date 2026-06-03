@@ -1,3 +1,3 @@
-module github.com/kfet/sea-harb
+module github.com/kfet/pinopass
 
 go 1.21

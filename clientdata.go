@@ -1,4 +1,4 @@
-package seaharb
+package pinopass
 
 import (
 	"bytes"
@@ -10,9 +10,9 @@ import (
 
 // errClientData is the sentinel for a malformed or mismatched
 // clientDataJSON.
-var errClientData = errors.New("seaharb: invalid client data")
+var errClientData = errors.New("pinopass: invalid client data")
 
-// clientData mirrors the fields of clientDataJSON that sea-harb checks.
+// clientData mirrors the fields of clientDataJSON that pinopass checks.
 // Unknown fields are ignored.
 type clientData struct {
 	Type      string `json:"type"`

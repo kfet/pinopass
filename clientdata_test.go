@@ -1,4 +1,4 @@
-package seaharb
+package pinopass
 
 import (
 	"errors"

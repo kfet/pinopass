@@ -1,16 +1,16 @@
 # AGENTS.md
 
-Guidance for AI agents working on `sea-harb`.
+Guidance for AI agents working on `pinopass`.
 
 ## Scope
 
-`sea-harb` is a **small, focused** stdlib-only WebAuthn / FIDO2 verifier
+`pinopass` is a **small, focused** stdlib-only WebAuthn / FIDO2 verifier
 for single-relying-party web apps. It does exactly two security-critical
 things and nothing else:
 
 - Challenge generation — `NewChallenge` (`challenge.go`)
 - Response verification — `RelyingParty.VerifyRegistration` /
-  `RelyingParty.VerifyAssertion` (`seaharb.go`)
+  `RelyingParty.VerifyAssertion` (`pinopass.go`)
 
 Internals, each in its own file:
 
@@ -20,7 +20,7 @@ Internals, each in its own file:
 - authenticatorData + attestationObject parsing (`authdata.go`).
 - clientDataJSON checks (`clientdata.go`).
 
-The package comment in `seaharb.go` is the source of truth for the
+The package comment in `pinopass.go` is the source of truth for the
 public API surface; keep it in sync.
 
 ## Hard design boundaries — do NOT widen without asking
@@ -51,7 +51,7 @@ public API surface; keep it in sync.
 - Tests synthesise real WebAuthn fixtures with a test-only CBOR encoder
   (`fixtures_test.go`) and sign real assertions — no mocking of crypto.
 - Add a `## [Unreleased]` entry in `CHANGELOG.md` for any user-visible
-  change; update `README.md` and the `seaharb.go` package doc when the
+  change; update `README.md` and the `pinopass.go` package doc when the
   public API changes.
 
 ## Public API

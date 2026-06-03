@@ -1,4 +1,4 @@
-package seaharb
+package pinopass
 
 import (
 	"encoding/binary"
@@ -18,11 +18,11 @@ const (
 const authDataMinLen = 37
 
 // errAuthData is the sentinel for malformed authenticator data.
-var errAuthData = errors.New("seaharb: malformed authenticator data")
+var errAuthData = errors.New("pinopass: malformed authenticator data")
 
 // errAttestation is the sentinel for a malformed/unsupported attestation
 // object.
-var errAttestation = errors.New("seaharb: malformed attestation object")
+var errAttestation = errors.New("pinopass: malformed attestation object")
 
 // authData is the parsed form of the authenticatorData byte string. The
 // credential fields are populated only when the AT flag is set (i.e. on

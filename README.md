@@ -1,6 +1,6 @@
-# sea-harb
+# pinopass
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/kfet/sea-harb.svg)](https://pkg.go.dev/github.com/kfet/sea-harb)
+[![Go Reference](https://pkg.go.dev/badge/github.com/kfet/pinopass.svg)](https://pkg.go.dev/github.com/kfet/pinopass)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A deliberately narrow, **stdlib-only** WebAuthn / FIDO2 verifier for
@@ -12,7 +12,7 @@ and nothing else.
 
 Full WebAuthn libraries drag in CBOR, JWT, UUID and x/crypto. For a
 self-hosted, single-user service that's a lot of dependency surface for
-a feature one person uses. sea-harb cuts the problem down until the
+a feature one person uses. pinopass cuts the problem down until the
 crypto fits in the standard library:
 
 - **ES256 only** (ECDSA P-256, COSE alg `-7`). Every mainstream platform
@@ -35,7 +35,7 @@ and the COSE key). It parses; it never trusts.
 ## Install
 
 ```sh
-go get github.com/kfet/sea-harb
+go get github.com/kfet/pinopass
 ```
 
 Requires Go 1.21+.
@@ -43,20 +43,20 @@ Requires Go 1.21+.
 ## Usage
 
 ```go
-rp := seaharb.RelyingParty{
+rp := pinopass.RelyingParty{
     ID:     "rss.example.com",
     Origin: "https://rss.example.com",
 }
 
 // --- Registration ---
-ch, _ := seaharb.NewChallenge()  // stash ch in the session
+ch, _ := pinopass.NewChallenge()  // stash ch in the session
 // ... browser runs navigator.credentials.create({publicKey: {challenge: ch, ...}})
 cred, err := rp.VerifyRegistration(ch, clientDataJSON, attestationObject)
 if err != nil { /* reject */ }
 // persist cred.ID, cred.PublicKey (65-byte SEC1 point), cred.SignCount
 
 // --- Login ---
-ch, _ = seaharb.NewChallenge()   // stash ch in the session
+ch, _ = pinopass.NewChallenge()   // stash ch in the session
 // ... browser runs navigator.credentials.get({publicKey: {challenge: ch, ...}})
 newCount, err := rp.VerifyAssertion(ch, cred, clientDataJSON, authenticatorData, signature)
 if err != nil { /* reject */ }
@@ -77,7 +77,7 @@ By design, the caller owns:
 
 ## Scope of trust
 
-sea-harb verifies WebAuthn responses. It does not implement attestation
+pinopass verifies WebAuthn responses. It does not implement attestation
 verification, RS256/EdDSA, multiple RPs, or username discovery. If you
 need those, use a full library such as `github.com/go-webauthn/webauthn`.
 

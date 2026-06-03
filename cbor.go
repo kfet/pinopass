@@ -1,4 +1,4 @@
-package seaharb
+package pinopass
 
 import (
 	"encoding/binary"
@@ -18,7 +18,7 @@ import (
 // every unsupported construct is a hard error rather than a panic.
 
 // errCBOR is the sentinel wrapped by all decode failures.
-var errCBOR = errors.New("seaharb: malformed CBOR")
+var errCBOR = errors.New("pinopass: malformed CBOR")
 
 // cborReader is a forward-only cursor over a CBOR byte slice.
 type cborReader struct {
