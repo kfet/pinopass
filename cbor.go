@@ -144,6 +144,14 @@ func (r *cborReader) decodeValue() (interface{}, error) {
 			if err != nil {
 				return nil, err
 			}
+			// Only scalar keys are hashable and the only kinds WebAuthn
+			// uses (COSE_Key: ints; attestation object: strings). Reject
+			// anything else rather than panic on an unhashable map key.
+			switch k.(type) {
+			case int64, string:
+			default:
+				return nil, fmt.Errorf("%w: unsupported map key type %T", errCBOR, k)
+			}
 			v, err := r.decodeValue()
 			if err != nil {
 				return nil, err

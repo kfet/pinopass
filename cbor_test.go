@@ -77,12 +77,14 @@ func TestCBORErrors(t *testing.T) {
 		{"reserved info 28", []byte{0x1c}},
 		{"uint overflow", append([]byte{0x1b}, []byte{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}...)},
 		{"negint overflow", append([]byte{0x3b}, []byte{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}...)},
-		{"bytes short", []byte{0x42, 0x01}},       // claims 2 bytes, has 1
-		{"text short", []byte{0x62, 0x61}},        // claims 2 bytes, has 1
-		{"array elem err", []byte{0x81, 0x18}},    // 1 elem, truncated head
-		{"map key err", []byte{0xa1, 0x18}},       // 1 pair, key truncated
-		{"map val err", []byte{0xa1, 0x01, 0x18}}, // key ok, val truncated
-		{"unsupported major 6", []byte{0xc0}},     // tag
+		{"bytes short", []byte{0x42, 0x01}},                    // claims 2 bytes, has 1
+		{"text short", []byte{0x62, 0x61}},                     // claims 2 bytes, has 1
+		{"array elem err", []byte{0x81, 0x18}},                 // 1 elem, truncated head
+		{"map key err", []byte{0xa1, 0x18}},                    // 1 pair, key truncated
+		{"map val err", []byte{0xa1, 0x01, 0x18}},              // key ok, val truncated
+		{"map bytestring key", []byte{0xa1, 0x41, 0x00, 0x00}}, // unhashable []byte key
+		{"map array key", []byte{0xa1, 0x80, 0x00}},            // unhashable array key
+		{"unsupported major 6", []byte{0xc0}},                  // tag
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

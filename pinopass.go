@@ -129,6 +129,10 @@ func (rp RelyingParty) VerifyRegistration(challenge, clientDataJSON, attestation
 // challenge is the exact byte slice returned by NewChallenge for this
 // login. clientDataJSON, authenticatorData, and signature are the
 // corresponding fields of the AuthenticatorAssertionResponse.
+//
+// The caller must select cred by matching the assertion's credential ID
+// (response.rawId) against stored credentials before calling this; the
+// signature is only ever checked against the cred passed in.
 func (rp RelyingParty) VerifyAssertion(challenge []byte, cred Credential, clientDataJSON, authenticatorData, signature []byte) (uint32, error) {
 	if err := verifyClientData(clientDataJSON, "webauthn.get", rp, challenge); err != nil {
 		return 0, err
