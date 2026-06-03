@@ -6,7 +6,7 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [0.1.0]
+## [0.1.0] - 2026-06-03
 
 Initial release: a stdlib-only WebAuthn / FIDO2 verifier scoped to
 single-relying-party, single-user web apps.
