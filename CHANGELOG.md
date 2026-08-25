@@ -6,6 +6,11 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **Minimum Go raised from 1.21 to 1.24** (`go` directive in go.mod, CI
+  matrix floor, README/AGENTS). No API or behaviour change; required to
+  pin the coverage-gate tool via a go.mod `tool` directive.
+
 ## [0.1.0] - 2026-06-03
 
 Initial release: a stdlib-only WebAuthn / FIDO2 verifier scoped to

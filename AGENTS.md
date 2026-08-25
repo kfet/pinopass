@@ -37,7 +37,7 @@ public API surface; keep it in sync.
 - **Stdlib only.** No third-party deps. Ever. If you reach for one, stop
   and ask first. (The whole point of this library is to avoid the
   WebAuthn dependency tree.)
-- **Go 1.21+.** `crypto/ecdh` is used for on-curve validation.
+- **Go 1.24+.** `crypto/ecdh` is used for on-curve validation.
 - **No global state.** `randReader` is a package var solely so tests can
   inject a failing entropy source; production never reassigns it.
 - The CBOR reader must never panic on hostile input — every read is

@@ -38,7 +38,7 @@ and the COSE key). It parses; it never trusts.
 go get github.com/kfet/pinopass
 ```
 
-Requires Go 1.21+.
+Requires Go 1.24+.
 
 ## Usage
 
